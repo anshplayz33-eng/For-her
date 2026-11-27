@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>for isha ✨</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces, Plus Jakarta Sans, and Caveat for warm scrapbook & Gen Z typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fff8f9;
+      --pink-soft: #ffe4ec;
+      --pink-blush: #ffc2d4;
+      --rose-accent: #fb6f92;
+      --rose-deep: #e05277;
+      --text-warm: #4a2c36;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #fff8f7;
+      background-image:
+        radial-gradient(circle at top left, rgba(255, 224, 234, 0.75) 0%, transparent 48%),
+        radial-gradient(circle at bottom right, rgba(255, 214, 226, 0.75) 0%, transparent 50%),
+        radial-gradient(rgba(251, 111, 146, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
+      color: var(--text-warm);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-serif-cute {
+      font-family: 'Fraunces', serif;
+    }
+
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Floating background hearts & sparkles */
+    .floating-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp linear infinite;
+      opacity: 0.65;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      85% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-15vh) rotate(360deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Gentle nervous heartbeat pulse */
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+
+    .heart-beat {
+      animation: pulseBeat 1.5s ease-in-out infinite;
+    }
+
+    /* Vinyl spin animation */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spinning {
+      animation: spinVinyl 6s linear infinite;
+    }
+
+    .vinyl-paused {
+      animation: spinVinyl 6s linear infinite;
+      animation-play-state: paused;
+    }
+
+    /* Polaroid 3D Flip Card Effect */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.35rem;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Glassmorphic scrapbook card */
+    .dreamy-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 194, 212, 0.7);
+      box-shadow: 0 18px 40px -15px rgba(251, 111, 146, 0.22);
+    }
+
+    /* Custom range slider for music progress */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #ffd6e2;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fb6f92;
+      margin-top: -4px;
+      box-shadow: 0 2px 6px rgba(251, 111, 146, 0.5);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    /* Smooth reveal transitions */
+    .fade-in-up {
+      animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="relative selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- Background Floating Hearts & Sparkles Container -->
+  <div id="floating-bg" aria-hidden="true"></div>
+
+  <!-- Confetti Canvas for the "Yes, fs!" Celebration -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Subtle Customize / Audio Settings Gear Button -->
+  <button
+    id="open-settings-btn"
+    title="Tweak note or audio source"
+    class="fixed top-4 right-4 z-40 p-2.5 rounded-full bg-white/85 hover:bg-white text-pink-400 hover:text-pink-600 shadow-md border border-pink-100 transition-all duration-200 hover:rotate-45"
+    aria-label="Customize settings"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+  </button>
+
+  <!-- Customization Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-pink-950/30 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-pink-100 relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-pink-600 flex items-center gap-2">
+          <span>✨</span> Quick Tweaks Before Sending
+        </h3>
+        <button id="close-settings-btn" class="p-1.5 rounded-full hover:bg-pink-50 text-pink-400 hover:text-pink-600">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <!-- Audio Source Info & Override -->
+        <div class="p-4 rounded-2xl bg-pink-50/80 border border-pink-200">
+          <label class="block font-bold text-pink-700 mb-1">🎵 Song File (`For one girl!!.mp3`)</label>
+          <p class="text-xs text-pink-700/80 mb-2.5 leading-relaxed">
+            Pre-linked to <code class="bg-white px-1.5 py-0.5 rounded border border-pink-200">For one girl!!.mp3</code> in the same folder. Or pick a different file / paste a direct audio URL below:
+          </p>
+          <input
+            type="file"
+            id="modal-audio-upload"
+            accept="audio/*"
+            class="block w-full text-xs text-pink-700 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-pink-500 file:text-white hover:file:bg-pink-600 cursor-pointer mb-2"
+          />
+          <input
+            type="text"
+            id="input-audio-url"
+            placeholder="Or paste direct .mp3 link here..."
+            class="w-full px-3 py-1.5 rounded-xl border border-pink-200 text-xs focus:outline-none focus:ring-2 focus:ring-pink-400"
+          />
+          <p id="modal-song-status" class="text-xs text-emerald-600 font-medium mt-2 hidden">✓ Custom audio ready!</p>
+        </div>
+
+        <!-- Track Title -->
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Song Display Title</label>
+          <input id="input-song-title" type="text" value="for isha (my voice • 0.5x slowed) 🎧" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+
+        <!-- Recipient Name -->
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Her Name</label>
+          <input id="input-her-name" type="text" value="isha" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+
+        <!-- Sender Sign-off -->
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Your Sign-off</label>
+          <input id="input-sender-name" type="text" value="still nervous rn, yours 🫣💌" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+
+        <button id="save-settings-btn" class="w-full py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-400 text-white font-bold shadow-md hover:shadow-lg transition transform active:scale-95">
+          Save & Apply ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STAGE 1: INTERACTIVE ENVELOPE INTRO SCREEN
+  ========================================================= -->
+  <main class="relative z-10 max-w-2xl mx-auto px-4 py-8 sm:py-12 min-h-screen flex flex-col justify-center">
+
+    <section id="envelope-stage" class="text-center my-auto transition-all duration-700">
+      <div class="inline-block px-4 py-1.5 rounded-full bg-white/90 border border-pink-200 text-xs font-semibold text-rose-500 tracking-wide mb-6 shadow-sm">
+        for <span class="her-name-display">isha</span> ✨ • made by a very shy guy
+      </div>
+
+      <!-- Interactive Envelope Card -->
+      <div
+        id="envelope-trigger"
+        role="button"
+        tabindex="0"
+        aria-label="Open love letter for Isha"
+        class="group cursor-pointer mx-auto max-w-md dreamy-card rounded-3xl p-7 sm:p-10 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl relative overflow-hidden"
+      >
+        <!-- Decorative Soft Blobs -->
+        <div class="absolute -top-6 -right-6 w-24 h-24 bg-pink-200/45 rounded-full blur-xl"></div>
+        <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-rose-200/45 rounded-full blur-xl"></div>
+
+        <!-- Cute SVG Envelope Illustration -->
+        <div class="relative w-36 h-28 mx-auto mb-6 flex items-center justify-center">
+          <svg viewBox="0 0 160 120" class="w-full h-full drop-shadow-md transition-transform duration-500 group-hover:-translate-y-1">
+            <!-- Envelope Back -->
+            <rect x="10" y="20" width="140" height="90" rx="14" fill="#ffe0ea" stroke="#ffb3c6" stroke-width="2.5" />
+            <!-- Letter Peeking Out -->
+            <rect x="24" y="12" width="112" height="75" rx="8" fill="#ffffff" stroke="#ffd6e2" stroke-width="1.5" class="transition-transform duration-500 group-hover:-translate-y-3" />
+            <line x1="40" y1="28" x2="120" y2="28" stroke="#ffc2d4" stroke-width="3" stroke-linecap="round" />
+            <line x1="40" y1="40" x2="100" y2="40" stroke="#ffe0ea" stroke-width="3" stroke-linecap="round" />
+            <!-- Envelope Front Flaps -->
+            <path d="M10 26 L80 74 L150 26 L150 96 C150 104 144 110 136 110 L24 110 C16 110 10 104 10 96 Z" fill="#ffc8d8" />
+            <path d="M10 104 L65 64 M150 104 L95 64" stroke="#ffb3c6" stroke-width="2" stroke-linecap="round" />
+          </svg>
+
+          <!-- Glowing Wax Seal Heart -->
+          <div class="heart-beat absolute top-11 w-11 h-11 rounded-full bg-gradient-to-tr from-rose-500 to-pink-400 text-white flex items-center justify-center shadow-lg border-2 border-white">
+            <span class="text-lg">🫣</span>
+          </div>
+        </div>
+
+        <h1 class="font-serif-cute text-2xl sm:text-3xl text-rose-500 mb-3 leading-snug">
+          lowkey had to make a whole website cuz i get too shy irl 🫣
+        </h1>
+
+        <p class="text-xs sm:text-sm text-pink-900/75 font-medium mb-6 leading-relaxed">
+          tap to open (pls dont judge, my hands were shaking making this)
+        </p>
+
+        <span class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 text-white font-bold text-sm shadow-md group-hover:shadow-pink-300/60 transition-all">
+          <span>open letter</span>
+          <span class="transition-transform group-hover:translate-x-1">💌</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 2: FULL CONFESSION EXPERIENCE (Hidden until opened)
+    ========================================================= -->
+    <div id="confession-content" class="hidden space-y-7 pb-16">
+
+      <!-- 1. CUSTOM VINYL MUSIC PLAYER + SYNCED LYRICS CARD -->
+      <section class="dreamy-card rounded-3xl p-5 sm:p-6 fade-in-up">
+        <div class="flex flex-col sm:flex-row items-center gap-5">
+          <!-- Spinning Vinyl Record -->
+          <div class="relative flex-shrink-0 w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center">
+            <div id="music-notes-badge" class="hidden absolute -top-2 -right-2 z-20 bg-white rounded-full px-2 py-0.5 text-xs shadow border border-pink-100 animate-bounce">
+              🎶
+            </div>
+
+            <div id="vinyl-disc" class="vinyl-paused w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-tr from-zinc-900 via-zinc-800 to-zinc-900 shadow-xl flex items-center justify-center relative border-4 border-pink-200/70">
+              <div class="absolute inset-2 rounded-full border border-white/10"></div>
+              <div class="absolute inset-4 rounded-full border border-white/10"></div>
+              <div class="absolute inset-6 rounded-full border border-white/10"></div>
+              <div class="w-11 h-11 rounded-full bg-gradient-to-br from-pink-300 via-rose-400 to-pink-500 flex items-center justify-center border-2 border-white shadow-inner">
+                <div class="w-2.5 h-2.5 rounded-full bg-white"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Song Details & Controls -->
+          <div class="flex-1 w-full text-center sm:text-left">
+            <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 mb-1">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-rose-500 bg-pink-100/80 px-3 py-0.5 rounded-full">
+                <span>🎙️</span> my voice • slowed &amp; shy
+              </span>
+
+              <!-- Optional File Override Pill -->
+              <label for="inline-audio-upload" class="cursor-pointer inline-flex items-center gap-1 text-[11px] font-semibold text-pink-600 hover:text-rose-600 bg-white hover:bg-pink-50 px-2.5 py-1 rounded-full border border-pink-200 shadow-sm transition">
+                <span>📁</span>
+                <span id="upload-label-text">swap audio</span>
+                <input type="file" id="inline-audio-upload" accept="audio/*" class="hidden" />
+              </label>
+            </div>
+
+            <h2 id="display-song-title" class="text-base sm:text-lg font-bold text-pink-950 truncate">
+              for isha (my voice • 0.5x slowed) 🎧
+            </h2>
+            <p class="text-xs text-pink-700/75 italic mb-3">
+              cuz singing it is easier than saying it irl fr
+            </p>
+
+            <!-- Progress Bar -->
+            <div class="space-y-1 mb-3">
+              <input id="song-progress" type="range" min="0" max="100" value="0" class="w-full" aria-label="Song progress" />
+              <div class="flex justify-between text-[11px] font-medium text-pink-500">
+                <span id="current-time">0:00</span>
+                <span id="audio-mode-tag" class="text-rose-500 font-semibold">For one girl!!.mp3 🎵</span>
+                <span id="total-duration">2:38</span>
+              </div>
+            </div>
+
+            <!-- Play / Pause & Volume Controls -->
+            <div class="flex items-center justify-center sm:justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <button
+                  id="play-pause-btn"
+                  class="w-11 h-11 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white flex items-center justify-center shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition"
+                  aria-label="Play or Pause music"
+                >
+                  <svg id="icon-play" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  <svg id="icon-pause" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                  </svg>
+                </button>
+                <span id="play-status-text" class="text-xs font-semibold text-rose-500">
+                  playing my song for u...
+                </span>
+              </div>
+
+              <!-- Volume Slider -->
+              <div class="hidden sm:flex items-center gap-2 w-28">
+                <span class="text-xs">🔊</span>
+                <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.85" class="w-full" aria-label="Volume" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Synced Lyrics & Shy Gen Z Sub-Captions -->
+        <div class="mt-5 pt-4 border-t border-pink-100/80 text-center bg-gradient-to-r from-pink-50/70 via-rose-50/70 to-pink-50/70 rounded-2xl p-4">
+          <p id="live-lyric-line" class="font-handwriting text-2xl sm:text-3xl text-rose-600 transition-all duration-300">
+            “In aankhon ko tera khayal hi aata hai...” ✨
+          </p>
+          <p id="live-genz-caption" class="text-xs sm:text-sm font-semibold text-pink-800/75 mt-1 transition-all duration-300">
+            me every time you walk near me: 🧍‍♂️💓
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. HONEST, SHY, GEN Z CONFESSION LETTER -->
+      <section class="dreamy-card rounded-3xl p-6 sm:p-9 relative overflow-hidden fade-in-up" style="animation-delay: 0.15s;">
+        <div class="flex items-center justify-between mb-4">
+          <span class="px-3 py-1 rounded-full bg-rose-50 border border-pink-200 text-[11px] font-bold text-rose-500">
+            📖 no filter • 100% honest
+          </span>
+          <span class="text-xl opacity-75">🫣🌸</span>
+        </div>
+
+        <p class="font-handwriting text-3xl sm:text-4xl text-rose-500 mb-4">
+          hey <span class="her-name-display">isha</span>, ngl...
+        </p>
+
+        <div class="space-y-4 text-sm sm:text-base leading-relaxed text-pink-950/85 font-medium">
+          <p>
+            i know i barely talk when we're around each other, and you probably think i'm quiet or awkward. truth is, every single time you walk up to me, my brain literally forgets how to function and i get super nervous 🫣
+          </p>
+
+          <p>
+            i wanted to say this in person so many times, but i always chicken out last second. so making this page was <span class="text-rose-600 font-bold">lowkey</span> the only way i could tell you how i actually feel without panicking.
+          </p>
+
+          <!-- Lyrical Highlight Callout -->
+          <div class="my-5 p-4 rounded-2xl bg-gradient-to-r from-pink-50 via-rose-50/90 to-pink-50 border border-pink-200/80 text-center">
+            <p class="font-handwriting text-2xl sm:text-3xl text-rose-600">
+              “Tu banna mera pyaar ho toh...” 🎶
+            </p>
+            <p class="text-[11px] text-pink-500 font-semibold mt-1">
+              (literally had to slow my own voice down so i wouldn't sound shaky lol)
+            </p>
+          </div>
+
+          <p>
+            <span class="text-rose-600 font-bold">kinda</span> crazy how someone i barely manage to say two sentences to has me smiling like an idiot all day. <span class="text-rose-600 font-bold">no cap</span>, you're the prettiest, sweetest person i know, and this song is 100% about you.
+          </p>
+
+          <p>
+            i'm tired of just overthinking from a distance — i really wanna get to know you properly, talk without freezing up, and escape whatever shy situationship this is <span class="text-rose-600 font-bold">fs</span>.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-pink-100 flex items-center justify-between">
+          <p id="display-sender-name" class="font-handwriting text-2xl sm:text-3xl text-rose-500">
+            still nervous rn, yours 🫣💌
+          </p>
+          <span class="text-xl">🧸💕</span>
+        </div>
+      </section>
+
+      <!-- 3. INTERACTIVE FLIP POLAROIDS (4 SHY & CUTE CARDS) -->
+      <section class="fade-in-up" style="animation-delay: 0.25s;">
+        <div class="text-center mb-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-rose-400">tap each polaroid to flip ✨</span>
+          <h3 class="font-serif-cute text-2xl sm:text-3xl text-rose-500 mt-1">
+            what's actually going on in my head
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Polaroid 1 -->
+          <div class="flip-card h-48 cursor-pointer perspective-1000" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front dreamy-card p-5 flex flex-col items-center justify-center text-center border-2 border-white shadow-md">
+                <div class="w-12 h-12 rounded-2xl bg-pink-100 flex items-center justify-center text-2xl mb-3 shadow-sm">🫣</div>
+                <p class="font-bold text-pink-950 text-base">pov: you walk past me 🫣</p>
+                <p class="text-xs text-pink-500 mt-1.5">tap to see my internal panic...</p>
+              </div>
+              <div class="flip-card-back bg-gradient-to-br from-rose-400 to-pink-500 text-white p-5 flex flex-col items-center justify-center text-center shadow-lg">
+                <p class="font-handwriting text-2xl sm:text-3xl leading-snug">
+                  “my heart rate hits 200 bpm and i suddenly forget how to speak human languages fr.”
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Polaroid 2 -->
+          <div class="flip-card h-48 cursor-pointer perspective-1000" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front dreamy-card p-5 flex flex-col items-center justify-center text-center border-2 border-white shadow-md">
+                <div class="w-12 h-12 rounded-2xl bg-rose-100 flex items-center justify-center text-2xl mb-3 shadow-sm">🤐</div>
+                <p class="font-bold text-pink-950 text-base">why i'm so quiet around you 🤐</p>
+                <p class="text-xs text-pink-500 mt-1.5">tap for the real reason...</p>
+              </div>
+              <div class="flip-card-back bg-gradient-to-br from-pink-500 to-rose-400 text-white p-5 flex flex-col items-center justify-center text-center shadow-lg">
+                <p class="font-handwriting text-2xl sm:text-3xl leading-snug">
+                  “not because i don't wanna talk — i'm just terrified of saying something dumb in front of you ngl.”
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Polaroid 3 -->
+          <div class="flip-card h-48 cursor-pointer perspective-1000" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front dreamy-card p-5 flex flex-col items-center justify-center text-center border-2 border-white shadow-md">
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center text-2xl mb-3 shadow-sm">🎧</div>
+                <p class="font-bold text-pink-950 text-base">0.5x speed therapy 🎧</p>
+                <p class="text-xs text-pink-500 mt-1.5">tap to flip...</p>
+              </div>
+              <div class="flip-card-back bg-gradient-to-br from-rose-400 to-pink-500 text-white p-5 flex flex-col items-center justify-center text-center shadow-lg">
+                <p class="font-handwriting text-2xl sm:text-3xl leading-snug">
+                  “recorded this cuz my voice literally shakes when i try to tell you how cute you are irl.”
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Polaroid 4 -->
+          <div class="flip-card h-48 cursor-pointer perspective-1000" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front dreamy-card p-5 flex flex-col items-center justify-center text-center border-2 border-white shadow-md">
+                <div class="w-12 h-12 rounded-2xl bg-purple-100 flex items-center justify-center text-2xl mb-3 shadow-sm">👀</div>
+                <p class="font-bold text-pink-950 text-base">escaping the shy era? 👀</p>
+                <p class="text-xs text-pink-500 mt-1.5">tap to flip...</p>
+              </div>
+              <div class="flip-card-back bg-gradient-to-br from-pink-500 to-rose-400 text-white p-5 flex flex-col items-center justify-center text-center shadow-lg">
+                <p class="font-handwriting text-2xl sm:text-3xl leading-snug">
+                  “no cap, i'd love to actually hang out and talk properly without me panicking every 5 seconds fs.”
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CONFESSION FINALE CARD -->
+      <section id="question-card" class="dreamy-card rounded-3xl p-7 sm:p-10 text-center relative overflow-hidden fade-in-up" style="animation-delay: 0.35s;">
+        <div id="question-prompt">
+          <div class="inline-block text-4xl mb-3 heart-beat">🥺👉👈</div>
+          <h2 class="font-serif-cute text-3xl sm:text-4xl text-rose-500 mb-3">
+            so... what do you say? 💌
+          </h2>
+          <p class="text-sm sm:text-base font-semibold text-pink-900/80 mb-7 max-w-md mx-auto">
+            i already survived making this, so be nice to a shy guy pls 🥺
+          </p>
+
+          <!-- Cute Pleading Message when dodging -->
+          <p id="dodge-message" class="text-xs sm:text-sm font-bold text-rose-500 h-6 mb-3 transition-opacity duration-200"></p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-4 relative min-h-[64px]">
+            <button
+              id="yes-btn"
+              class="px-8 py-4 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-rose-400 text-white font-bold text-base sm:text-lg shadow-lg shadow-pink-300/60 hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 z-10"
+            >
+              Yes, fs! 💖
+            </button>
+
+            <button
+              id="no-btn"
+              class="px-6 py-3.5 rounded-full bg-white hover:bg-pink-50 text-pink-500 font-semibold text-sm border border-pink-200 shadow-sm transition-all duration-200"
+            >
+              Let me think... 🙈
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Keepsake State after Victory Modal -->
+        <div id="celebration-view" class="hidden py-4 space-y-4 fade-in-up">
+          <div class="text-5xl animate-bounce">😳💖✨</div>
+          <h2 class="font-serif-cute text-3xl sm:text-4xl text-rose-500">
+            wait fr?! 😳💖
+          </h2>
+          <p class="text-sm sm:text-base font-semibold text-pink-950 max-w-md mx-auto leading-relaxed">
+            okay my heart is actually racing rn... text me when you see this cuz i'm still too shy to ask first 🫣✨
+          </p>
+          <div class="pt-3 flex flex-wrap justify-center gap-3">
+            <span class="px-4 py-2 rounded-full bg-pink-100 text-rose-600 text-xs font-bold">
+              🏆 shy era officially retired (kinda)
+            </span>
+            <button
+              id="replay-confetti-btn"
+              class="px-4 py-2 rounded-full bg-rose-500 text-white text-xs font-bold shadow hover:bg-rose-600 transition"
+            >
+              more hearts 🎉
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Cute Shy-Guy Victory Modal -->
+  <div id="victory-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-pink-950/35 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-7 text-center shadow-2xl border-2 border-pink-200 relative fade-in-up">
+      <div class="text-5xl mb-3 animate-bounce">😳💖</div>
+      <h3 class="font-serif-cute text-3xl text-rose-500 mb-3">
+        wait fr?! 😳💖
+      </h3>
+      <p class="text-sm sm:text-base text-pink-950/85 font-medium leading-relaxed mb-6">
+        okay my heart is actually racing rn... text me when you see this cuz i'm still too shy to ask first 🫣✨
+      </p>
+      <button
+        id="close-victory-btn"
+        class="w-full py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-sm shadow-md hover:shadow-lg transition transform active:scale-95"
+      >
+        omw to text u rn 💌
+      </button>
+    </div>
+  </div>
+
+  <!-- Pre-wired HTML5 Audio Element for Local File -->
+  <audio id="bg-audio" src="For one girl!!.mp3" preload="auto" loop></audio>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. FLOATING HEARTS & SPARKLES BACKGROUND GENERATOR
+     * ============================================================================
+     */
+    (function initFloatingParticles() {
+      const container = document.getElementById('floating-bg');
+      const symbols = ['💖', '✨', '🌸', '💕', '🫣', '🌷'];
+      const particleCount = 18;
+
+      for (let i = 0; i < particleCount; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-particle select-none';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.fontSize = `${12 + Math.random() * 14}px`;
+        el.style.animationDuration = `${12 + Math.random() * 14}s`;
+        el.style.animationDelay = `${-Math.random() * 20}s`;
+        container.appendChild(el);
+      }
+    })();
+
+    /**
+     * ============================================================================
+     * 2. AUDIO ENGINE (Pre-wired local MP3 + Automatic Romantic Synth Fallback)
+     * ============================================================================
+     */
+    const audioEl = document.getElementById('bg-audio');
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+    const vinylDisc = document.getElementById('vinyl-disc');
+    const musicNotesBadge = document.getElementById('music-notes-badge');
+    const playStatusText = document.getElementById('play-status-text');
+    const progressSlider = document.getElementById('song-progress');
+    const currentTimeEl = document.getElementById('current-time');
+    const totalDurationEl = document.getElementById('total-duration');
+    const volumeSlider = document.getElementById('volume-slider');
+    const audioModeTag = document.getElementById('audio-mode-tag');
+    const liveLyricLine = document.getElementById('live-lyric-line');
+    const liveGenzCaption = document.getElementById('live-genz-caption');
+
+    let isPlaying = false;
+    let useFallbackSynth = false;
+
+    // Synchronized lyrics & shy Gen Z captions aligned to the track timeline (seconds)
+    const lyricTimeline = [
+      { time: 0,  lyric: '“In aankhon ko tera khayal hi aata hai...” ✨', caption: 'me every time you walk near me: 🧍‍♂️💓' },
+      { time: 18, lyric: '“In palkon ko khwaab tera hi bhaata hai...” 🌸', caption: 'literally forgot how to speak english when you say hi fr' },
+      { time: 33, lyric: '“Agar yeh dil na hota, tujhpe aaya jo mera...” 🫣', caption: 'lowkey panicking inside while trying to act chill' },
+      { time: 48, lyric: '“Chehra tera dekhun jo, dhadkan yeh chalti hai toh...” 💓', caption: 'living rent-free in my head fs ✨' },
+      { time: 62, lyric: '“Tu banna mera pyaar ho toh...” 💖', caption: 'singing it cuz saying it irl makes my voice shake ngl' },
+      { time: 92, lyric: '“Dekhe tu jab bhi mujhe, sab kuch sapna lage...” 🌙', caption: 'pov: you smiled at me and ruined my focus for 3 business days' },
+      { time: 108, lyric: '“Aankhon mein taare tere, maine sanwaare jo the...” ✨', caption: 'no cap, prettiest person i know fs' },
+      { time: 132, lyric: '“Tu banna mera pyaar ho toh...” 💌', caption: 'escaping the shy situationship era? 👀' }
+    ];
+
+    function updateSyncedLyrics(seconds) {
+      let current = lyricTimeline[0];
+      for (let i = 0; i < lyricTimeline.length; i++) {
+        if (seconds >= lyricTimeline[i].time) {
+          current = lyricTimeline[i];
+        } else {
+          break;
+        }
+      }
+      if (liveLyricLine.textContent !== current.lyric) {
+        liveLyricLine.textContent = current.lyric;
+        liveGenzCaption.textContent = current.caption;
+      }
+    }
+
+    // Fallback Music-Box Synthesizer if opened without the local MP3 in the same folder
+    let audioCtx = null;
+    let synthInterval = null;
+    let synthStep = 0;
+    let synthElapsed = 0;
+    const SYNTH_LOOP_DURATION = 158;
+
+    const melodyNotes = [
+      523.25, 659.25, 783.99, 987.77,
+      880.00, 783.99, 659.25, 523.25,
+      440.00, 523.25, 659.25, 783.99,
+      659.25, 587.33, 523.25, 493.88,
+      349.23, 440.00, 523.25, 659.25,
+      587.33, 523.25, 440.00, 392.00,
+      392.00, 493.88, 587.33, 783.99,
+      659.25, 587.33, 493.88, 392.00
+    ];
+
+    function playMusicBoxNote(freq) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      const vol = parseFloat(volumeSlider.value) * 0.14;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(Math.max(vol, 0.001), now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 1.15);
+    }
+
+    function startSynthMelody() {
+      stopSynthMelody();
+      playMusicBoxNote(melodyNotes[synthStep % melodyNotes.length]);
+      synthStep++;
+
+      synthInterval = setInterval(() => {
+        if (!isPlaying || !useFallbackSynth) return;
+        playMusicBoxNote(melodyNotes[synthStep % melodyNotes.length]);
+        synthStep++;
+        synthElapsed = (synthElapsed + 0.45) % SYNTH_LOOP_DURATION;
+        currentTimeEl.textContent = formatTime(synthElapsed);
+        progressSlider.value = (synthElapsed / SYNTH_LOOP_DURATION) * 100;
+        updateSyncedLyrics(synthElapsed);
+      }, 450);
+    }
+
+    function stopSynthMelody() {
+      if (synthInterval) {
+        clearInterval(synthInterval);
+        synthInterval = null;
+      }
+    }
+
+    function formatTime(secs) {
+      if (isNaN(secs) || !isFinite(secs)) return '0:00';
+      const mins = Math.floor(secs / 60);
+      const remSecs = Math.floor(secs % 60);
+      return `${mins}:${remSecs < 10 ? '0' : ''}${remSecs}`;
+    }
+
+    function updatePlaybackUI(playing) {
+      isPlaying = playing;
+      if (playing) {
+        iconPlay.classList.add('hidden');
+        iconPause.classList.remove('hidden');
+        vinylDisc.classList.remove('vinyl-paused');
+        vinylDisc.classList.add('vinyl-spinning');
+        musicNotesBadge.classList.remove('hidden');
+        playStatusText.textContent = useFallbackSynth ? 'playing dreamy backup melody ✨' : 'playing my song for u 💖';
+      } else {
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+        vinylDisc.classList.remove('vinyl-spinning');
+        vinylDisc.classList.add('vinyl-paused');
+        musicNotesBadge.classList.add('hidden');
+        playStatusText.textContent = 'paused • tap to play';
+      }
+    }
+
+    function startAudioPlayback() {
+      audioEl.volume = parseFloat(volumeSlider.value);
+      if (!useFallbackSynth) {
+        const playPromise = audioEl.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              updatePlaybackUI(true);
+            })
+            .catch(() => {
+              // Switch gracefully to fallback synth if local MP3 isn't found in folder
+              useFallbackSynth = true;
+              audioModeTag.textContent = 'dreamy music-box backup ✨';
+              startSynthMelody();
+              updatePlaybackUI(true);
+            });
+        }
+      } else {
+        startSynthMelody();
+        updatePlaybackUI(true);
+      }
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        if (!useFallbackSynth) {
+          audioEl.pause();
+        } else {
+          stopSynthMelody();
+        }
+        updatePlaybackUI(false);
+      } else {
+        startAudioPlayback();
+      }
+    }
+
+    playPauseBtn.addEventListener('click', togglePlay);
+
+    // Handle missing local MP3 cleanly
+    audioEl.addEventListener('error', () => {
+      useFallbackSynth = true;
+      audioModeTag.textContent = 'dreamy music-box backup ✨';
+      if (isPlaying) {
+        startSynthMelody();
+      }
+    });
+
+    volumeSlider.addEventListener('input', (e) => {
+      audioEl.volume = parseFloat(e.target.value);
+    });
+
+    progressSlider.addEventListener('input', (e) => {
+      const pct = parseFloat(e.target.value);
+      if (!useFallbackSynth && audioEl.duration) {
+        audioEl.currentTime = (pct / 100) * audioEl.duration;
+        updateSyncedLyrics(audioEl.currentTime);
+      } else {
+        synthElapsed = (pct / 100) * SYNTH_LOOP_DURATION;
+        currentTimeEl.textContent = formatTime(synthElapsed);
+        updateSyncedLyrics(synthElapsed);
+      }
+    });
+
+    audioEl.addEventListener('timeupdate', () => {
+      if (useFallbackSynth || !audioEl.duration) return;
+      currentTimeEl.textContent = formatTime(audioEl.currentTime);
+      totalDurationEl.textContent = formatTime(audioEl.duration);
+      progressSlider.value = (audioEl.currentTime / audioEl.duration) * 100;
+      updateSyncedLyrics(audioEl.currentTime);
+    });
+
+    audioEl.addEventListener('loadedmetadata', () => {
+      useFallbackSynth = false;
+      totalDurationEl.textContent = formatTime(audioEl.duration);
+    });
+
+    // Optional File Picker Override
+    function handleSongUpload(file) {
+      if (!file) return;
+      stopSynthMelody();
+      useFallbackSynth = false;
+      const objectUrl = URL.createObjectURL(file);
+      audioEl.src = objectUrl;
+      audioEl.volume = parseFloat(volumeSlider.value);
+
+      const cleanName = file.name.replace(/\.[^/.]+$/, '');
+      audioModeTag.textContent = `${cleanName} 🎵`;
+
+      const modalStatus = document.getElementById('modal-song-status');
+      modalStatus.textContent = `✓ Loaded: "${cleanName}"`;
+      modalStatus.classList.remove('hidden');
+
+      if (!document.getElementById('confession-content').classList.contains('hidden')) {
+        startAudioPlayback();
+      }
+    }
+
+    document.getElementById('inline-audio-upload').addEventListener('change', (e) => {
+      handleSongUpload(e.target.files[0]);
+    });
+
+    document.getElementById('modal-audio-upload').addEventListener('change', (e) => {
+      handleSongUpload(e.target.files[0]);
+    });
+
+    /**
+     * ============================================================================
+     * 3. ENVELOPE OPENING TRANSITION
+     * ============================================================================
+     */
+    const envelopeStage = document.getElementById('envelope-stage');
+    const confessionContent = document.getElementById('confession-content');
+    const envelopeTrigger = document.getElementById('envelope-trigger');
+
+    function openEnvelope() {
+      envelopeStage.style.opacity = '0';
+      envelopeStage.style.transform = 'scale(0.95) translateY(-12px)';
+
+      setTimeout(() => {
+        envelopeStage.classList.add('hidden');
+        confessionContent.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        startAudioPlayback();
+      }, 420);
+    }
+
+    envelopeTrigger.addEventListener('click', openEnvelope);
+    envelopeTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    /**
+     * ============================================================================
+     * 4. PLAYFUL "LET ME THINK" DODGE & "YES, FS!" VICTORY MODAL
+     * ============================================================================
+     */
+    const yesBtn = document.getElementById('yes-btn');
+    const noBtn = document.getElementById('no-btn');
+    const dodgeMessage = document.getElementById('dodge-message');
+    const questionPrompt = document.getElementById('question-prompt');
+    const celebrationView = document.getElementById('celebration-view');
+    const victoryModal = document.getElementById('victory-modal');
+    const closeVictoryBtn = document.getElementById('close-victory-btn');
+
+    const pleadingMessages = [
+      "wait don't leave me on read irl 😭",
+      "i literally coded a whole site cuz i was too shy to talk!!",
+      "be nice pls my nervous system can't handle this 🫣",
+      "okay just click yes fs 💖"
+    ];
+
+    let dodgeCount = 0;
+
+    function handleNoDodge(e) {
+      if (e) e.preventDefault();
+      dodgeCount++;
+
+      dodgeMessage.textContent = pleadingMessages[(dodgeCount - 1) % pleadingMessages.length];
+
+      const yesScale = Math.min(1 + dodgeCount * 0.09, 1.45);
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      const maxOffsetX = window.innerWidth < 480 ? 60 : 105;
+      const maxOffsetY = 36;
+      const randomX = (Math.random() * 2 - 1) * maxOffsetX;
+      const randomY = (Math.random() * 2 - 1) * maxOffsetY;
+      const noScale = Math.max(1 - dodgeCount * 0.08, 0.65);
+
+      noBtn.style.transform = `translate(${randomX}px, ${randomY}px) scale(${noScale})`;
+    }
+
+    noBtn.addEventListener('mouseenter', handleNoDodge);
+    noBtn.addEventListener('touchstart', handleNoDodge, { passive: false });
+    noBtn.addEventListener('click', handleNoDodge);
+
+    // Handle "Yes, fs!" Click
+    yesBtn.addEventListener('click', () => {
+      questionPrompt.classList.add('hidden');
+      celebrationView.classList.remove('hidden');
+      victoryModal.classList.remove('hidden');
+      victoryModal.classList.add('flex');
+      launchConfetti();
+
+      if (!isPlaying) {
+        startAudioPlayback();
+      }
+    });
+
+    closeVictoryBtn.addEventListener('click', () => {
+      victoryModal.classList.add('hidden');
+      victoryModal.classList.remove('flex');
+      launchConfetti();
+    });
+
+    victoryModal.addEventListener('click', (e) => {
+      if (e.target === victoryModal) {
+        victoryModal.classList.add('hidden');
+        victoryModal.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('replay-confetti-btn').addEventListener('click', launchConfetti);
+
+    /**
+     * ============================================================================
+     * 5. HEART & PASTEL CONFETTI CANNON
+     * ============================================================================
+     */
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#fb6f92', '#ffb3c6', '#ff8fab', '#ffc2d1', '#ffd166', '#ffffff'];
+      const pieces = [];
+
+      for (let i = 0; i < 130; i++) {
+        pieces.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+          y: canvas.height * 0.58,
+          vx: (Math.random() - 0.5) * 16,
+          vy: -Math.random() * 16 - 5,
+          size: 6 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          isHeart: Math.random() > 0.4
+        });
+      }
+
+      let frame = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.38;
+          p.vx *= 0.99;
+          p.rotation += p.vRot;
+
+          if (p.y < canvas.height + 30) {
+            active = true;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+
+            if (p.isHeart) {
+              const s = p.size * 0.65;
+              ctx.beginPath();
+              ctx.moveTo(0, s / 2);
+              ctx.bezierCurveTo(-s, -s / 2, -s * 1.5, s / 3, 0, s * 1.4);
+              ctx.bezierCurveTo(s * 1.5, s / 3, s, -s / 2, 0, s / 2);
+              ctx.fill();
+            } else {
+              ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            }
+            ctx.restore();
+          }
+        });
+
+        frame++;
+        if (active && frame < 240) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      animateConfetti();
+    }
+
+    /**
+     * ============================================================================
+     * 6. CUSTOMIZATION MODAL LOGIC
+     * ============================================================================
+     */
+    const settingsModal = document.getElementById('settings-modal');
+    const openSettingsBtn = document.getElementById('open-settings-btn');
+    const closeSettingsBtn = document.getElementById('close-settings-btn');
+    const saveSettingsBtn = document.getElementById('save-settings-btn');
+
+    openSettingsBtn.addEventListener('click', () => {
+      settingsModal.classList.remove('hidden');
+      settingsModal.classList.add('flex');
+    });
+
+    function closeSettings() {
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+    }
+
+    closeSettingsBtn.addEventListener('click', closeSettings);
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) closeSettings();
+    });
+
+    saveSettingsBtn.addEventListener('click', () => {
+      const newName = document.getElementById('input-her-name').value.trim() || 'isha';
+      const newSongTitle = document.getElementById('input-song-title').value.trim();
+      const newSender = document.getElementById('input-sender-name').value.trim();
+      const customUrl = document.getElementById('input-audio-url').value.trim();
+
+      document.querySelectorAll('.her-name-display').forEach((el) => {
+        el.textContent = newName;
+      });
+      document.title = `for ${newName} ✨`;
+
+      if (newSongTitle) {
+        document.getElementById('display-song-title').textContent = newSongTitle;
+      }
+      if (newSender) {
+        document.getElementById('display-sender-name').textContent = newSender;
+      }
+      if (customUrl) {
+        stopSynthMelody();
+        useFallbackSynth = false;
+        audioEl.src = customUrl;
+        audioModeTag.textContent = 'custom audio link 🎵';
+        if (isPlaying) startAudioPlayback();
+      }
+
+      closeSettings();
+    });
+  </script>
+</body>
+</html>
